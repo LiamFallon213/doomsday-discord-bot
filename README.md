@@ -18,7 +18,7 @@ This is a copy of the bot from [doomsday-bot](https://github.com/LiamFallon213/d
 | `/dd checks [member]` | Admin | Who used `/dd check`. ⚠️ marks a check on a day's puzzle, and 🚨 means they then sent the pile they checked or were shown |
 | `/dd setup <channel> [admin_role] [ping_role]` | Admin | Picks the puzzle channel, an optional admin role, and an optional role to ping when each day's puzzle goes up. Running it again replaces all three |
 | `/dd post_now` | Admin | Posts today's puzzle right away |
-| `/dd repost [ping]` | Admin | Posts the current puzzle's message again and removes the old one. The puzzle, thread, piles and points stay the same |
+| `/dd repost [ping]` | Admin | Posts the current puzzle's message again and removes the old one. The puzzle, piles and points stay the same |
 | `/dd rule <pile> <verdict>` | Admin | Accept, reject or reopen a pile |
 | `/dd pending` | Admin | Lists piles that need a moderator: ones the check couldn't decide, and appeals |
 | `/dd queue` | Admin | Shows the Claude boards waiting for the coming days, with Doomfish's best score for each (no piles) |
@@ -41,10 +41,10 @@ This is a copy of the bot from [doomsday-bot](https://github.com/LiamFallon213/d
 The bot prints its invite link in the log the first time it starts. Or build it yourself, replacing `APP_ID`:
 
 ```
-https://discord.com/oauth2/authorize?client_id=APP_ID&scope=bot+applications.commands&permissions=309237730304
+https://discord.com/oauth2/authorize?client_id=APP_ID&scope=bot+applications.commands&permissions=84992
 ```
 
-That permission number covers: View Channels, Send Messages, Embed Links, Read Message History, Create Public Threads and Send Messages in Threads.
+That permission number covers: View Channels, Send Messages, Embed Links and Read Message History.
 
 ### 3. Optional: an Anthropic API key
 
@@ -76,8 +76,8 @@ In Discord, run `/dd setup #your-channel`, then `/dd post_now` to post the first
 
 1. `python -m doomsday_bot --check` ends with "Ready to launch."
 2. `/dd setup #channel @moderators @puzzles` in your server says where the puzzles will go.
-3. `/dd post_now` posts the board and opens its thread.
-4. Send a pile with `/pile`. It should show up in the thread, spoilered, with a verdict.
+3. `/dd post_now` posts the board.
+4. Send a pile with `/pile`. It should show up in the channel, spoilered, with a verdict.
 5. Tap **Appeal** on it, and check that a moderator gets the ping.
 6. Restart the bot, and check that the buttons on that pile still work.
 
