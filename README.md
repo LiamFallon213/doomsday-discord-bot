@@ -15,13 +15,13 @@ This is a copy of the bot from [doomsday-bot](https://github.com/LiamFallon213/d
 | `/dd rules <pile>` | Anyone | Every step of the rules engine's check (advice only) |
 | `/dd card <name>` | Anyone | A card's picture and rules text, from Scryfall |
 | `/dd check <pile>` | Anyone | Claude's walkthrough, if you turned it on (advisory, capped per day) |
-| `/dd setup <channel> [admin_role]` | Admin | Picks the puzzle channel and an optional admin role |
+| `/dd setup <channel> [admin_role] [ping_role]` | Admin | Picks the puzzle channel, an optional admin role, and an optional role to ping when each day's puzzle goes up. Running it again replaces all three |
 | `/dd post_now` | Admin | Posts today's puzzle right away |
 | `/dd rule <pile> <verdict>` | Admin | Accept, reject or reopen a pile |
 | `/dd pending` | Admin | Lists piles that need a moderator: ones the check couldn't decide, and appeals |
 | `/dd queue` | Admin | Shows the Claude boards waiting for the coming days, with Doomfish's best score for each (no piles) |
 | `/dd batch` | Admin | Has Claude write a batch of boards now (default 10), for a new card or a bad batch |
-| `/dd practice [number] [card1 … card5]` | Admin | Lists the 14 test puzzles, shows one privately, or checks a pile against it. Never posted as the daily board |
+| `/dd practice [number] [card1 … card5]` | Anyone | Lists the 14 test puzzles, shows one privately, or checks a pile against it. Never posted as the daily board |
 
 "Admin" means anyone with **Manage Server**, plus the role from `/dd setup` or `ADMIN_ROLE_ID`.
 
@@ -68,12 +68,12 @@ python -m doomsday_bot
 
 Put your server's id in `GUILD_IDS` so slash commands appear right away (right-click the server icon > Copy Server ID, with Developer Mode on in Discord's settings). Without it, global commands can take up to an hour to show.
 
-In Discord, run `/dd setup #your-channel`, then `/dd post_now` to post the first puzzle. `/dd setup` tells you if the bot is missing a permission in that channel. If you pick a moderator role, turn on **Allow anyone to @mention this role** in its settings, or its pings won't notify anyone.
+In Discord, run `/dd setup #your-channel`, then `/dd post_now` to post the first puzzle. `/dd setup` tells you if the bot is missing a permission in that channel. If you pick a moderator role or a role to ping, turn on **Allow anyone to @mention this role** in its settings, or its pings won't notify anyone.
 
 ## Launch checklist
 
 1. `python -m doomsday_bot --check` ends with "Ready to launch."
-2. `/dd setup #channel @moderators` in your server says where the puzzles will go.
+2. `/dd setup #channel @moderators @puzzles` in your server says where the puzzles will go.
 3. `/dd post_now` posts the board and opens its thread.
 4. Send a pile with `/pile`. It should show up in the thread, spoilered, with a verdict.
 5. Tap **Appeal** on it, and check that a moderator gets the ping.
