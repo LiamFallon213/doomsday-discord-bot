@@ -14,14 +14,15 @@ This is a copy of the bot from [doomsday-bot](https://github.com/LiamFallon213/d
 | `/dd points [member]` | Anyone | Someone's weekly and all-time points |
 | `/dd rules <pile>` | Anyone | Every step of the rules engine's check (advice only) |
 | `/dd card <name>` | Anyone | A card's picture and rules text, from Scryfall |
-| `/dd check <pile>` | Anyone | Claude's walkthrough, if you turned it on (advisory, capped per day) |
+| `/dd check [card1 … card5]` | Anyone | Doomfish in Discord. Opens a private form where you set up any board, then checks your pile or finds the best one. The result is posted for everyone, behind spoilers |
+| `/dd checks [member]` | Admin | Who used `/dd check`. ⚠️ marks a check on a day's puzzle, and 🚨 means they then sent the pile they checked or were shown |
 | `/dd setup <channel> [admin_role] [ping_role]` | Admin | Picks the puzzle channel, an optional admin role, and an optional role to ping when each day's puzzle goes up. Running it again replaces all three |
 | `/dd post_now` | Admin | Posts today's puzzle right away |
 | `/dd rule <pile> <verdict>` | Admin | Accept, reject or reopen a pile |
 | `/dd pending` | Admin | Lists piles that need a moderator: ones the check couldn't decide, and appeals |
 | `/dd queue` | Admin | Shows the Claude boards waiting for the coming days, with Doomfish's best score for each (no piles) |
 | `/dd batch` | Admin | Has Claude write a batch of boards now (default 10), for a new card or a bad batch |
-| `/dd practice [number] [card1 … card5]` | Anyone | Lists the 14 test puzzles, shows one privately, or checks a pile against it. Never posted as the daily board |
+| `/dd practice [number] [card1 … card5]` | Anyone | Lists the 14 test puzzles, shows one privately, or checks a pile against it (posted for everyone, behind spoilers). Never the daily board, and no points |
 
 "Admin" means anyone with **Manage Server**, plus the role from `/dd setup` or `ADMIN_ROLE_ID`.
 
